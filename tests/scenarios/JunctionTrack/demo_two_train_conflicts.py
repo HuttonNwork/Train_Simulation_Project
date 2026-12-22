@@ -1,4 +1,14 @@
-# test_two_train_conflicts.py
+"""
+Interactive demos: pairs of trains contending for one junction (opens a window).
+
+Function names match the scenario IDs in the dissertation's test matrix
+(JT2-<first>-<second>). Not automated tests: each loops until the window is
+closed, so the file is named demo_* to keep pytest from collecting it.
+
+Run from the project root (choose the scenario at the bottom of the file):
+    python tests/scenarios/JunctionTrack/demo_two_train_conflicts.py
+Keys: ESC to quit, S to save a screenshot.
+"""
 import os
 import sys
 import pygame
@@ -49,7 +59,6 @@ SPAWN_AT = {
 
 # Where screenshots are saved when you press "S"
 SCREENSHOT_DIR = os.path.join(PROJECT_ROOT, "Figures", "Appendicies", "JunctionTrack_Scenarios")
-os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
 BG = (30, 30, 30)
 
@@ -83,6 +92,7 @@ def draw_world(screen, grid, track_objects):
             piece.draw_track(screen)
 
 def save_screenshot(screen, scenario_code, step_hint=None):
+    os.makedirs(SCREENSHOT_DIR, exist_ok=True)
     base = f"{scenario_code}"
     if step_hint:
         base += f"_{step_hint}"
@@ -156,39 +166,39 @@ def run_pair(first_code, second_code, *, layout_path=LAYOUT_MIN, headstart_ms=0,
 # Convenience wrappers: JT2-<first>-<second>
 # (Use these names in your matrix/results; each enforces creation order)
 # ------------------------------------------------------------
-def test_JT2_AS_SA():  # E1 conflict (order-independent)
+def demo_JT2_AS_SA():  # E1 conflict (order-independent)
     """A→S first, then S→A"""
     run_pair("AS", "SA")
 
-def test_JT2_SA_AS():  # E1 conflict (order-independent)
+def demo_JT2_SA_AS():  # E1 conflict (order-independent)
     """S→A first, then A→S"""
     run_pair("SA", "AS")
 
-def test_JT2_AC_CA():  # E1 conflict (order-independent)
+def demo_JT2_AC_CA():  # E1 conflict (order-independent)
     """A→C first, then C→A"""
     run_pair("AC", "CA")
 
-def test_JT2_CA_AC():  # E1 conflict (order-independent) - complement
+def demo_JT2_CA_AC():  # E1 conflict (order-independent) - complement
     """C→A first, then A→C"""
     run_pair("CA", "AC")
 
-def test_JT2_AC_SA():  # E2 interlocking (order-independent)
+def demo_JT2_AC_SA():  # E2 interlocking (order-independent)
     """A→C first, then S→A"""
     run_pair("AC", "SA")
 
-def test_JT2_SA_AC():  # E2 interlocking (order-independent) - complement
+def demo_JT2_SA_AC():  # E2 interlocking (order-independent) - complement
     """S→A first, then A→C"""
     run_pair("SA", "AC")
 
-def test_JT2_AS_CA():  # E2 interlocking (order-independent)
+def demo_JT2_AS_CA():  # E2 interlocking (order-independent)
     """A→S first, then C→A"""
     run_pair("AS", "CA")
 
-def test_JT2_CA_AS():  # E2 interlocking (order-independent) - complement
+def demo_JT2_CA_AS():  # E2 interlocking (order-independent) - complement
     """C→A first, then A→S"""
     run_pair("CA", "AS")
 
-def test_JT2_CA_SA():  # E3 merge into A (order-sensitive) — C first
+def demo_JT2_CA_SA():  # E3 merge into A (order-sensitive) — C first
     """
     C→A first, then S→A.
     On the MIN layout, the first train will occupy segment_A (no egress),
@@ -197,28 +207,30 @@ def test_JT2_CA_SA():  # E3 merge into A (order-sensitive) — C first
     """
     run_pair("CA", "SA", layout_path=LAYOUT_MIN)
 
-def test_JT2_SA_CA():  # E3 merge into A (order-sensitive) — S first
+def demo_JT2_SA_CA():  # E3 merge into A (order-sensitive) — S first
     """S→A first, then C→A. Same layout caveat as above."""
     run_pair("SA", "CA", layout_path=LAYOUT_MIN)
 
 # Optional “tail” proof runs for SA↔CA (if you add the with_tail layout file)
-def test_JT2_CA_SA_tail():
+def demo_JT2_CA_SA_tail():
     """C→A first, then S→A on tail layout so the first can clear A."""
     run_pair("CA", "SA", layout_path=LAYOUT_TAIL)
 
-def test_JT2_SA_CA_tail():
+def demo_JT2_SA_CA_tail():
     """S→A first, then C→A on tail layout so the first can clear A."""
     run_pair("SA", "CA", layout_path=LAYOUT_TAIL)
 
-# test_JT2_AS_SA()
-# test_JT2_SA_AS()
-# test_JT2_AC_CA()
-# test_JT2_CA_AC()
-# test_JT2_AC_SA()
-# test_JT2_SA_AC()
-# test_JT2_AS_CA()
-# test_JT2_CA_AS()
-# test_JT2_CA_SA()
-# test_JT2_SA_CA()
-# test_JT2_CA_SA_tail()
-test_JT2_SA_CA_tail()
+if __name__ == "__main__":
+    # Uncomment exactly one scenario
+    # demo_JT2_AS_SA()
+    # demo_JT2_SA_AS()
+    # demo_JT2_AC_CA()
+    # demo_JT2_CA_AC()
+    # demo_JT2_AC_SA()
+    # demo_JT2_SA_AC()
+    # demo_JT2_AS_CA()
+    # demo_JT2_CA_AS()
+    # demo_JT2_CA_SA()
+    # demo_JT2_SA_CA()
+    # demo_JT2_CA_SA_tail()
+    demo_JT2_SA_CA_tail()

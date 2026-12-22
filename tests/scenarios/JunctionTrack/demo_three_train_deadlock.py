@@ -1,3 +1,12 @@
+"""
+Interactive demo: three trains contend for one junction (opens a window).
+
+Not an automated test: it loops until the window is closed, so the file is
+named demo_* to keep pytest from collecting it.
+
+Run from the project root:
+    python tests/scenarios/JunctionTrack/demo_three_train_deadlock.py
+"""
 import pygame
 import sys
 import os
@@ -14,7 +23,7 @@ from core.route import Route
 from controller.track_loader import load_track_layout
 from controller.route_loader import load_route
 
-def test_show_junction_track_layout():
+def show_junction_track_layout():
     pygame.init()
     screen = pygame.display.set_mode((0, 0),pygame.RESIZABLE)
     grid = Grid(50,50,40)
@@ -49,7 +58,7 @@ def make_train(start_row, start_col, route_file, grid, track_objects, colour="re
     train.set_route(route)
     return train
 
-def test_junction_conflict_A_vs_C_vs_S():
+def demo_junction_conflict_A_vs_C_vs_S():
     pygame.init()
     screen = pygame.display.set_mode((0, 0), pygame.RESIZABLE)
     grid = Grid(50, 50, 40)
@@ -83,4 +92,5 @@ def test_junction_conflict_A_vs_C_vs_S():
         pygame.time.delay(60)
     pygame.quit()
 
-test_junction_conflict_A_vs_C_vs_S()
+if __name__ == "__main__":
+    demo_junction_conflict_A_vs_C_vs_S()
