@@ -47,7 +47,7 @@
             "left_curve_end": { "track": "top_right_straight", "endpoint": "end" },
             "right_curve_end":    { "track": "bottom_right_straight", "endpoint": "start" }
         }
-    },
+    }
   ],
   "available_routes": [
     {
