@@ -4,3 +4,6 @@ __pycache__/
 
 # Ignore VSCode settings
 .vscode/
+
+# Ignore pytest cache
+.pytest_cache/
